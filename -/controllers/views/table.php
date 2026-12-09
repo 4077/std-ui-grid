@@ -150,6 +150,8 @@ class Table extends \Controller
 
     private function getCellValue($row, $columnId)
     {
+        $columnId = (string)$columnId;
+
         if (!isset($this->cellsValuesCache[$columnId][(string)$row->id])) {
             $column = $this->data['columns'][$columnId];
 
