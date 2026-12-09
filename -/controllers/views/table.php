@@ -185,6 +185,8 @@ class Table extends \Controller
 
     protected function tokenizeData($row, $columnId, $data)
     {
+        $columnId = (string)$columnId;
+
         $flatten = a2f($data);
 
         foreach ($flatten as $path => $value) {
