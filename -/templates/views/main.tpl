@@ -4,8 +4,8 @@
         {TABLE}
     </div>
 
-    <div class="paginator">
+    {*<div class="paginator">
         {PAGINATOR}
-    </div>
+    </div>*}
 
 </div>

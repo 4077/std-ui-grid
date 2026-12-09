@@ -1,0 +1,46 @@
+// head {
+@__nodeId__: ~"std_ui_grid_pagination__main";
+// }
+
+.@{__nodeId__} {
+    display: flex;
+    align-items: center;
+
+    .per_page_selector {
+        margin-right: 10px;
+
+        select {
+            padding: 2px;
+        }
+    }
+
+    .paginator {
+
+        .page_button {
+            cursor: pointer;
+            float: left;
+            margin: 0 2px;
+            padding: 5px 10px;
+            background-color: #f1f1f1;
+            color: #000000;
+            border-radius: 3px;
+
+            &.selected {
+                background-color: #404040;
+                color: #F0F0F0;
+            }
+
+            &.hover {
+                background-color: #b6b6b6;
+                color: #FFFFFF;
+            }
+        }
+
+        .skipped_pages_button {
+            float: left;
+            margin: 0 2px;
+            padding: 5px 10px;
+            color: #404040;
+        }
+    }
+}

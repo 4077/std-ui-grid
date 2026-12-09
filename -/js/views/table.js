@@ -25,6 +25,11 @@ var __nodeNs__ = "std_ui_grid";
 
             $(".cell_content", $widget).removeClass("tmp_max_width");
 
+            $("td.cell", $widget).bind("mouseenter." + __nodeId__, function () {
+                $(".cell_wrapper", $widget).height("auto");
+                $(".cell_wrapper", $(this)).height($(this).closest("td.cell").height());
+            });
+
             ewma.delay(function () {
                 $(".cell_wrapper", $widget).height("auto").each(function () {
                     $(this).height($(this).closest("td.cell").height());
@@ -46,10 +51,10 @@ var __nodeNs__ = "std_ui_grid";
                     e.stopPropagation();
                 },
                 resize:  function (e, ui) {
-                    $(".cell_wrapper", $widget).height("auto").each(function () {
+                    /*$(".cell_wrapper", $widget).height("auto").each(function () {
                         $(this).height($(this).closest("td.cell").height());
                     });
-
+*/
                     $("td.cell[column_id='" + ui.element.parent().attr("column_id") + "'] .cell_wrapper", $widget).width(ui.size.width).height("100%");
                     $("td.cell[column_id='" + ui.element.parent().attr("column_id") + "'] .cell_container", $widget).width(ui.size.width);
                 }
@@ -96,6 +101,9 @@ var __nodeNs__ = "std_ui_grid";
                     });
 
                     return $helper;
+                },
+                start: function(e, ui){
+                    ui.placeholder.height(ui.item.height());
                 },
                 update:   function (e, ui) {
                     if (widget.options.ordering) {

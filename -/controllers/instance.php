@@ -47,6 +47,10 @@ class Instance extends \Controller
             $this->applySettings($this->data['set']);
         }
 
+        if ($this->data('ra')) {
+            $this->raSettings($this->data['ra']);
+        }
+
         $this->initFromSession();
     }
 
@@ -116,6 +120,11 @@ class Instance extends \Controller
         }
     }
 
+    private function raSettings($settings)
+    {
+        ra($this->s, $settings);
+    }
+
     private function initFromSession()
     {
         remap($this->instanceData, $this->s, '
@@ -160,7 +169,7 @@ class Instance extends \Controller
 
                 $otherKey = false;
                 if ($relationType == 'BelongsToMany') {
-                    $otherKey = end(explode('.', $relation->getOtherKey()));
+                    $otherKey = end(explode('.', $relation->getOtherKey())); // todo !
                 }
 
                 $this->instanceData['relations'][$column['relation']] = [
@@ -177,7 +186,7 @@ class Instance extends \Controller
 
             $otherKey = false;
             if ($relationType == 'BelongsToMany') {
-                $otherKey = end(explode('.', $relation->getOtherKey()));
+                $otherKey = end(explode('.', $relation->getOtherKey())); // todo !
             }
 
             $this->instanceData['relations'][$with] = [

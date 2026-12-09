@@ -193,6 +193,47 @@ class Table extends \Controller
         return $this->cellsValuesCache[$columnId][(string)$row->id];
     }
 
+    private $cellsPacksCache = [];
+
+    private function getCell($row, $columnId)
+    {
+        if (null === $columnId || '' === $columnId) {
+            return false;
+        }
+
+        $columnId = (string)$columnId;
+
+        if (!isset($this->cellsPacksCache[$columnId][(string)$row->id])) {
+            $column = $this->data['columns'][$columnId];
+
+            if ($column['relation']) {
+                $relationType = $this->data['relations'][$column['relation']]['type'];
+
+                if ($relationType == 'BelongsToMany') {
+                    $otherKey = $this->data['relations'][$column['relation']]['other_key'];
+                    $otherValue = $column['other_value'];
+
+                    $model = null;
+                    foreach ($row[$column['relation']] as $related) {
+                        if ($related['pivot'][$otherKey] == $otherValue) {
+                            $model = $related['pivot'];
+
+                            break;
+                        }
+                    }
+                } else {
+                    $model = $row[$column['relation']] ?? false;
+                }
+            } else {
+                $model = $row;
+            }
+
+            $this->cellsPacksCache[$columnId][(string)$row->id] = $model ? pack_cell($model, $column['field']) : false;
+        }
+
+        return $this->cellsPacksCache[$columnId][(string)$row->id];
+    }
+
     protected function tokenizeData($row, $columnId, $data)
     {
         $columnId = null === $columnId ? null : (string)$columnId;
@@ -209,7 +250,11 @@ class Table extends \Controller
             } elseif ($value === '%xpack') {
                 $flatten[$path] = xpack_model($row);
             } elseif ($value === '%cell') {
-                $flatten[$path] = pack_cell($row, $columnId); // будет работать только для полей в текущей таблице (не на связях)
+                $flatten[$path] = $this->getCell($row, $columnId);
+            } else {
+                if (is_string($value) && preg_match('/%model\/([a-zA-Z0-9-_]+)/', $value, $match)) {
+                    $flatten[$path] = str_replace($match[0], $row->{$match[1]}, $value);
+                }
             }
 
             if (null !== $columnId) {

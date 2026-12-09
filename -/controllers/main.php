@@ -4,7 +4,7 @@ class Main extends \Controller
 {
     public function __create()
     {
-        $this->data(false, $this->c('instance:get|', false, 'set, defaults'));
+        $this->data(false, $this->c('instance:get|', false, 'defaults, set, ra'));
     }
 
     public function reload()
@@ -35,7 +35,13 @@ class Main extends \Controller
             $pager['page'] = floor($count / $pager['per_page']);
 
             $this->data('pager', $pager);
+
+            $this->s(':pager|', $pager, RA);
         }
+
+        $this->s('|', ['count' => $count], RA);
+
+        $this->data('count', $count);
 
         $rows = $this->c('data:getRows|', [], '
             model, trashed, 
@@ -49,7 +55,7 @@ class Main extends \Controller
 
         $tableView = $this->c('views/table:view|', [
             'rows' => $rows
-        ], '
+        ],                    '
             columns, visible_columns, 
             sorter, 
             ordering_field, ordering_enabled, 
@@ -58,11 +64,11 @@ class Main extends \Controller
             callbacks
         ');
 
-        $paginatorView = $this->c('views/paginator:view|', ['count' => $count], 'pager');
+//        $paginatorView = $this->c('views/paginator:view|', ['count' => $count], 'pager');
 
         $v->assign('CONTENT', $this->c('views/main:view|', [
-            'table'     => $tableView,
-            'paginator' => $paginatorView
+            'table' => $tableView,
+            //            'paginator' => $paginatorView
         ]));
 
         return $v;

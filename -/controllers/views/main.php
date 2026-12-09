@@ -8,7 +8,7 @@ class Main extends \Controller
 
         $v->assign([
                        'TABLE'     => $this->data['table'],
-                       'PAGINATOR' => $this->data['paginator']
+//                       'PAGINATOR' => $this->data['paginator']
                    ]);
 
         $this->css();
