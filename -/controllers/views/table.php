@@ -118,7 +118,13 @@ class Table extends \Controller
         if ($rowClassRendererCall = $this->data['row_class_renderer_call']) {
             $rowClassRendererCall[1] = $this->tokenizeData($row, null, $rowClassRendererCall[1]);
 
-            $class[] = $this->_call($rowClassRendererCall)->perform();
+            $rowClass = $this->_call($rowClassRendererCall)->perform();
+
+            if (is_array($rowClass)) {
+                $rowClass = implode(' ', array_filter($rowClass, 'is_scalar'));
+            }
+
+            $class[] = $rowClass;
         }
 
         foreach ($this->data['rows_classes'] as $rowClassName => $rowsWithThisClassIds) {
