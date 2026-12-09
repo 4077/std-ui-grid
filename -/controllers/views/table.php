@@ -150,6 +150,10 @@ class Table extends \Controller
 
     private function getCellValue($row, $columnId)
     {
+        if (null === $columnId || '' === $columnId) {
+            return false;
+        }
+
         $columnId = (string)$columnId;
 
         if (!isset($this->cellsValuesCache[$columnId][(string)$row->id])) {
@@ -185,7 +189,7 @@ class Table extends \Controller
 
     protected function tokenizeData($row, $columnId, $data)
     {
-        $columnId = (string)$columnId;
+        $columnId = null === $columnId ? null : (string)$columnId;
 
         $flatten = a2f($data);
 
