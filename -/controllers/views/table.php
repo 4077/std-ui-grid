@@ -150,7 +150,7 @@ class Table extends \Controller
 
     private function getCellValue($row, $columnId)
     {
-        if (!isset($this->cellsValuesCache[$columnId][$row->id])) {
+        if (!isset($this->cellsValuesCache[$columnId][(string)$row->id])) {
             $column = $this->data['columns'][$columnId];
 
             if ($column['relation']) {
@@ -175,10 +175,10 @@ class Table extends \Controller
                 $value = !empty($column['field']) ? $row[$column['field']] : false;
             }
 
-            $this->cellsValuesCache[$columnId][$row->id] = $value;
+            $this->cellsValuesCache[$columnId][(string)$row->id] = $value;
         }
 
-        return $this->cellsValuesCache[$columnId][$row->id];
+        return $this->cellsValuesCache[$columnId][(string)$row->id];
     }
 
     protected function tokenizeData($row, $columnId, $data)
