@@ -2,6 +2,7 @@
     "name": "fed/std-ui-grid",
     "type": "ewma-module",
     "description": "ewma grid",
+    "license": "MIT",
     "version": "0.2.0",
     "authors": [
         {
